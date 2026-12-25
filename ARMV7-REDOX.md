@@ -1,13 +1,12 @@
 # Redox ARMv7 asset and logo notes
 
-This repository contains architecture-independent Redox artwork, including
-the Redox logo and the standalone R-with-orbitals mark.
+This repository contains architecture-independent artwork used by the Redox/Rdux desktop stack.
 
-## The Redox R artwork
+## Rdux mascot artwork
 
 The repository contains several related assets:
 
-- `logos/redox/vectorized_r_logo.svg`: the vector R-with-orbitals artwork.
+- `logos/redox/vectorized_r_logo.svg`: now contains the canonical Rdux Dux mascot SVG; the historical filename is retained for compatibility.
 - `logos/redox/vectorized_logo.svg`: the full vectorized Redox logo.
 - `icons/redox/normal.svg` and `icons/redox/small.svg`: Redox icon variants.
 
@@ -17,22 +16,21 @@ checked when included in a Redox ARMv7 image.
 
 ## Orbital launcher start button
 
-The current OrbUtils launcher source loads its start-button image from:
+The launcher resource is now vector-based:
 
-`/usr/share/icons/places/start-here.png`
+`/usr/share/icons/places/start-here.svg`
 
-That installed path is supplied by the desktop resource set in
-`danimesq/orbdata`, not directly by this repository's `logos/redox` files.
-The source image in `orbdata/usr/share/icons/places/start-here.png` should be
-compared with the vectorized R artwork before claiming that it is a direct
-conversion or identical variant.
+The SVG is a packaged copy of the Dux mascot from
+`danimesq/RduxOS.github.io/assets/Dux.svg`, also used to replace
+`logos/redox/vectorized_r_logo.svg`. The installed copy is supplied by
+`danimesq/orbdata` at `usr/share/icons/places/start-here.svg`.
+OrbUtils loads it through its existing `resvg`-backed SVG renderer.
 
 ## ARMv7 considerations
 
 - Include the required logo and icon assets in the target image when referenced
   by installed applications.
-- Preserve the intended file paths and image formats.
-- Verify SVG/PNG rendering and transparency on the ARMv7 Orbital stack.
+- Preserve the installed SVG path and verify `resvg` rendering and transparency on the ARMv7 Orbital stack.
 - Do not treat the presence of these assets as evidence that Orbital or its
   launcher has been validated on ARMv7.
 
