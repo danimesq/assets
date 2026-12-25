@@ -1,3 +1,5 @@
+> **Current asset note:** `vectorized_r_logo.svg` is now the Rdux Dux mascot artwork, copied from `danimesq/RduxOS.github.io/assets/Dux.svg`. The historical Redox R-with-orbitals design described below remains relevant to the legacy artwork in `vectorized_logo.svg`, not to the replacement Dux file.
+
 # Logo Notes
 
 To recreate the Redox OS logo, please be aware of the following:
